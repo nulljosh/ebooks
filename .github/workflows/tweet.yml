@@ -1,0 +1,35 @@
+# Replaces the 2014 Heroku worker: GitHub Actions runs the bot on a schedule for free.
+name: tweet
+on:
+  schedule:
+    - cron: "17 */4 * * *"   # every 4 hours ≈ 6 posts/day ≈ $2.70/mo on X pay-per-use
+  workflow_dispatch:          # the "Run workflow" button, for testing
+
+concurrency:                  # never run twice at once (refresh tokens are single-use)
+  group: tweet
+  cancel-in-progress: false
+
+jobs:
+  tweet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh X login
+        run: python -m ebooks refresh
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+
+      # X refresh tokens only work once, so save the new one for next run.
+      - name: Save new refresh token
+        run: gh secret set X_REFRESH_TOKEN --repo "${{ github.repository }}" < .refresh_token
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+
+      - name: Tweet
+        run: python -m ebooks tweet

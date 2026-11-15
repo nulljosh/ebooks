@@ -1,0 +1,40 @@
+I just want to build things in my room with the lights off.
+The best code is the code you delete on a Friday.
+I am going to rewrite the whole thing in Rust and then go to bed.
+Coffee is a dependency I refuse to update.
+My terminal is the only place where the world makes sense.
+Every side project is a new way to avoid the old side project.
+The bug was in the config file the whole time.
+I pushed to main and now I live in the woods.
+Nobody tells you that the hardest part of programming is naming things.
+The robot said hello and I said hello back and now we are friends.
+Today I learned that the server was never actually running.
+I will finish this project right after I start a new one.
+The internet used to be weird and I miss the weird internet.
+Markov chains are just autocomplete with a sense of humor.
+I spent six hours automating a task that takes five minutes.
+The documentation was written by someone who hated the reader.
+I want a house, a cat, and a server rack in the basement.
+Every app is a todo list if you squint hard enough.
+The build passed on the first try and now I am suspicious.
+I talk to my computer more than I talk to people and the computer is nicer.
+Somewhere a horse is selling ebooks and I respect the hustle.
+The best time to write tests was yesterday and the second best time is never.
+My code works and I have no idea why and I am not going to touch it.
+I bought a new keyboard to make myself a better programmer.
+The cloud is just someone else's computer having a bad day.
+I drink coffee so the code can drink my soul.
+The robot is learning to talk and it mostly talks about horses.
+I fixed the bug by turning it off and on again like a professional.
+Every great idea starts at two in the morning and ends at three.
+I am not procrastinating, I am letting the code compile in my head.
+The weird internet is still out there if you know where to look.
+I am building an app that builds apps that build apps.
+The server is down and so is my motivation.
+Somewhere in the logs there is a message from the past.
+I want to write code that makes people laugh by accident.
+The horse does not know it is famous and that is the secret.
+Write the code, ship the code, forget the code, rewrite the code.
+I have forty browser tabs open and they are all documentation.
+The best feature is the one you never had to build.
+My bot tweets better than I do and I am fine with that.
