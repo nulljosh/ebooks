@@ -1,4 +1,4 @@
-# your-own-ebooks
+# ebooks
 
 Make a bot that reads your old tweets and posts new, slightly broken ones in your voice.
 A 2026 rebuild of my 2014 post [Your Own @Horse_ebooks](https://medium.com/@nulljosh/your-own-horse-ebooks-84e9b87c5af6).
@@ -22,8 +22,8 @@ It's a **Markov chain**, the same idea as your phone's next-word suggestions. Fo
 
 ### 1. Get the code
 ```
-git clone https://github.com/nulljosh/your-own-ebooks
-cd your-own-ebooks
+git clone https://github.com/nulljosh/ebooks
+cd ebooks
 ```
 
 ### 2. Try it with the sample text
