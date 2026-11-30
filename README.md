@@ -1,7 +1,7 @@
 # ebooks
 
 Make a bot that reads your old tweets and posts new, slightly broken ones in your voice.
-A 2026 rebuild of my 2014 post [Your Own @Horse_ebooks](https://medium.com/@nulljosh/your-own-horse-ebooks-84e9b87c5af6).
+A 2026 rebuild of my 2014 post [Your Own @Horse_ebooks](https://medium.com/@nulljosh/your-own-horse-ebooks-84e9b87c5af6). Watch the [video](https://www.youtube.com/watch?v=fUFqx_87x_E).
 
 ```
 $ python -m ebooks gen -n 3
