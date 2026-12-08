@@ -12,13 +12,20 @@ concurrency:                  # never run twice at once (refresh tokens are sing
 jobs:
   tweet:
     runs-on: ubuntu-latest
+    env:
+      READY: ${{ secrets.X_REFRESH_TOKEN != '' }}   # no login yet (README step 7) = skip, don't fail
     steps:
+      - name: Not set up yet
+        if: env.READY != 'true'
+        run: echo "::notice::X_REFRESH_TOKEN is not set, so nothing was posted. See README step 7."
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Refresh X login
+        if: env.READY == 'true'
         run: python -m ebooks refresh
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
@@ -27,9 +34,11 @@ jobs:
 
       # X refresh tokens only work once, so save the new one for next run.
       - name: Save new refresh token
+        if: env.READY == 'true'
         run: gh secret set X_REFRESH_TOKEN --repo "${{ github.repository }}" < .refresh_token
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
 
       - name: Tweet
+        if: env.READY == 'true'
         run: python -m ebooks tweet
