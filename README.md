@@ -18,6 +18,18 @@ Every app is a message from the past.
 
 It's a **Markov chain**, the same idea as your phone's next-word suggestions. For every two words in a row in your tweets, it writes down which word came next. To make a new tweet it starts at the beginning and rolls dice to pick each next word. Mixing pieces of different tweets gives you sentences you never wrote. There's no AI model involved, just counting. See `ebooks/markov.py` (~80 lines).
 
+## The LLM version
+
+The chain only shuffles your own words. `ebooks/llm.py` instead fine-tunes a small model (Qwen3 4B) on popular public tweets from 2006 to 2023, so it sounds like Twitter and not like anyone in particular. It needs an Apple silicon Mac with 16 GB.
+
+```
+uv run ebooks/llm.py data 'shards/*.parquet'
+uv run ebooks/llm.py train
+uv run ebooks/llm.py gen -n 40
+```
+
+Tweets come from [twitter100m_tweets](https://huggingface.co/datasets/enryu43/twitter100m_tweets) ([Zenodo](https://doi.org/10.5281/zenodo.15086029), CC BY 4.0). Download some of its parquet files into `shards/`. Links, @mentions, slurs, sex, news, politics and full names are filtered out, and a new tweet is dropped if it repeats 6 words in a row from one it trained on. The filter is a word list, so read what it writes. Put the lines you like in `queue.txt`, one per line, and `tweet` posts those instead of the chain.
+
 ## Setup
 
 ### 1. Get the code
@@ -43,7 +55,7 @@ python -m ebooks gen -n 10
 Retweets are skipped. Links, @mentions and # signs are removed.
 
 ### 5. Make an X app
-1. Make a second X account for the bot.
+1. Make a second X account for the bot and turn on X's Automated label for it.
 2. Go to **console.x.com** (any account works, e.g. your main one) → **Apps → Create App**.
 3. Open the app → **User authentication settings → Set up**:
    - App permissions: **Read and write**

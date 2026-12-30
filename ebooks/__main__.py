@@ -14,11 +14,19 @@ import secrets
 import sys
 import time
 import webbrowser
+from pathlib import Path
 
 from . import corpus, x
 from .markov import Chain
 
 MODEL = os.environ.get("EBOOKS_MODEL", "model.json")
+QUEUE = Path("queue.txt")  # tweets you approved, one per line (GitHub's runners can't run the LLM)
+
+
+def queued(run: int) -> str | None:
+    # ponytail: wraps after the last line and X rejects repeats, so top the file up before then
+    lines = [s for s in QUEUE.read_text().splitlines() if s.strip()] if QUEUE.exists() else []
+    return lines[run % len(lines)] if lines else None
 
 
 def env(name: str) -> str:
@@ -84,7 +92,7 @@ def cmd_refresh(a):
 
 
 def cmd_tweet(a):
-    text = Chain.load(a.model).make_sentence()
+    text = queued(int(os.environ.get("GITHUB_RUN_NUMBER", 0))) or Chain.load(a.model).make_sentence()
     if not text:
         sys.exit("no sentence generated")
     if a.dry_run:
