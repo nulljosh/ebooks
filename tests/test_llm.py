@@ -28,6 +28,8 @@ def test_pick_caps_users_and_years():
     got = pick(rows, per_user=2, per_year=2)
     assert got == ["this is tweet number three for me", "this is tweet number two for me",
                    "this old one is still a good tweet"]
+    assert pick(rows + [("c", "This one is typed like a letter to the bank", 500, "2015-01-01")],
+                per_user=1, per_year=9, casual=True) == got[:1] + got[2:]
 
 
 def test_queue(tmp_path, monkeypatch):

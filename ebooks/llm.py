@@ -71,13 +71,13 @@ def ok(s: str) -> bool:
                      or NEWS.search(s) or THREAD.search(s)))
 
 
-def pick(rows, per_user: int, per_year: int) -> list[str]:
+def pick(rows, per_user: int, per_year: int, casual: bool = False) -> list[str]:
     """rows of (user, tweet, likes, date), best first within each year, so no era drowns the rest."""
     users, years, out = Counter(), Counter(), {}
     for user, tweet, _, date in sorted(rows, key=lambda r: -r[2]):
         t = " ".join(html.unescape(tweet).split())
         y = str(date)[:4]
-        if t in out or users[user] >= per_user or years[y] >= per_year or not (ok(t) and english(t)):
+        if t in out or (casual and not t[:1].islower()) or users[user] >= per_user or years[y] >= per_year or not (ok(t) and english(t)):
             continue
         users[user] += 1
         years[y] += 1
@@ -93,7 +93,7 @@ def cmd_data(a):
            where likes >= ? and length(tweet) between 15 and 220
            and regexp_full_match(tweet, '[\\x20-\\x7E\\n‘’“”…—\\x{2600}-\\x{27BF}\\x{FE0F}\\x{200D}\\x{1F300}-\\x{1FAFF}]+')""",
         [a.files, a.likes]).fetchall()
-    kept = pick(rows, a.per_user, a.per_year)
+    kept = pick(rows, a.per_user, a.per_year, a.casual)
     random.Random(0).shuffle(kept)
     if len(kept) < 40:
         sys.exit(f"only {len(kept)} tweets left after filtering, need 40")
@@ -109,7 +109,7 @@ def cmd_data(a):
 def cmd_train(a):
     subprocess.run([sys.executable, "-m", "mlx_lm", "lora", "--train", "--model", a.base,
                     "--data", str(ROOT / "data"), "--adapter-path", str(ROOT / "adapter"),
-                    "--iters", str(a.iters), "--batch-size", "4", "--num-layers", "8",
+                    "--iters", str(a.iters), "--batch-size", "4", "--num-layers", "16",
                     "--learning-rate", "1e-4", "--max-seq-length", "128",
                     "--val-batches", "10", "--steps-per-eval", "250", "--steps-per-report", "50",
                     "--save-every", "250"], check=True)
@@ -146,6 +146,7 @@ def main():
     d.add_argument("--likes", type=int, default=100)
     d.add_argument("--per-user", type=int, default=30)
     d.add_argument("--per-year", type=int, default=1500)
+    d.add_argument("--casual", action="store_true", help="only tweets typed in lowercase: less polite")
     d.set_defaults(func=cmd_data)
     t = sub.add_parser("train")
     t.add_argument("--iters", type=int, default=1000)

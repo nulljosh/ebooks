@@ -23,7 +23,7 @@ It's a **Markov chain**, the same idea as your phone's next-word suggestions. Fo
 The chain only shuffles your own words. `ebooks/llm.py` instead fine-tunes a small model (Qwen3 4B) on popular public tweets from 2006 to 2023, so it sounds like Twitter and not like anyone in particular. It needs an Apple silicon Mac with 16 GB.
 
 ```
-uv run ebooks/llm.py data 'shards/*.parquet'
+uv run ebooks/llm.py data --casual 'shards/*.parquet'   # --casual: lowercase tweets only, less polite
 uv run ebooks/llm.py train
 uv run ebooks/llm.py gen -n 40
 ```
